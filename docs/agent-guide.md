@@ -2,10 +2,10 @@
 
 Lean 4 learning examples for programming, proofs, mathlib, and metaprogramming.
 
-- Use `README.md` for setup, the topic map, and the style and build commands.
-- Keep examples in `LeanLanguage/<Topic>/<Example>.lean`. Use nested directories
-  for subtopics when they help readers find examples. Lake discovers all modules
-  under `LeanLanguage/` through the library's glob.
+- Use `README.md` for setup, source layout, and style and build commands.
+- Keep Lean sources under `LeanLanguage/`. Place examples about Lean or its
+  standard library in `LeanLanguage/<Topic>/` and examples about mathlib in
+  `LeanLanguage/Mathlib/<Topic>/`. Lake discovers both through the library's glob.
 - Scope named definitions and theorems to a `LeanLanguage` namespace. Use
   `example` for statements that other files do not need to reference. Keep
   executable `main` definitions in standalone files.

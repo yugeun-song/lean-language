@@ -4,6 +4,8 @@ license = "0BSD"
 defaultTargets = ["LeanLanguage"]
 lintDriver = "«lean-fmt»/«lean-fmt»"
 lintDriverArgs = ["check"]
+enableArtifactCache = true
+restoreAllArtifacts = true
 
 [[require]]
 name = "mathlib"

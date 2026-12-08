@@ -1,7 +1,6 @@
 # lean-language
 
-Runnable examples for learning Lean 4 as a programming language and using it for
-proofs, mathematics, and metaprogramming.
+A Lean 4 learning project with a runnable Hello World example.
 
 ## Quick start
 
@@ -9,36 +8,30 @@ Install [Elan](https://lean-lang.org/install/manual/) and run these commands fro
 the repository root. Elan selects Lean and Lake from the pinned toolchain.
 
 ```sh
-lake exe cache get Mathlib.Tactic.Ring
-lake build
-lake env lean --run LeanLanguage/Programming/HelloWorld.lean
+lean --run LeanLanguage/HelloWorld/HelloWorld.lean
+lean LeanLanguage/Arithmetic/BasicOperation.lean
 ```
 
-Open the repository root in Neovim with [lean.nvim](https://github.com/Julian/lean.nvim),
-or in VS Code with the recommended Lean 4 extension. Move the cursor into a
-proof to see the current goal in the Infoview.
+The first command prints `Hello, Lean!`. The second compares arithmetic and
+exponentiation with `Nat` and `Float` and evaluates a natural-number remainder.
+Each `Nat` and `Float` pair shares a line, with a blank line between operations.
+Open the repository root in Neovim with
+[lean.nvim](https://github.com/Julian/lean.nvim), or in VS Code with the
+recommended Lean 4 extension.
 
-```sh
-lake env lean LeanLanguage/Programming/Functions.lean
-lake build +LeanLanguage.Mathlib.Algebra.PolynomialIdentities
-```
+## Source layout
 
-The first command checks one file and displays its `#check` and `#eval` output.
-The second command builds one module and its imports.
+Lake checks the modules under `LeanLanguage/` when you run `lake build`.
+`LeanLanguage/HelloWorld/HelloWorld.lean` is the module
+`LeanLanguage.HelloWorld.HelloWorld`.
 
-## Study topics
+- `LeanLanguage/<Topic>/` covers Lean syntax, language features, and the
+  standard library. Use topic names such as `Arithmetic`, `IO`, or `Proofs`.
+- `LeanLanguage/Mathlib/<Topic>/` covers mathlib's definitions, theorems, and
+  tactics. Use topic names such as `Data` or `Tactic`.
 
-| Path                                                | What to try                                                                                 |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [`Programming/`](LeanLanguage/Programming/)         | Define and evaluate functions, pattern-match on an inductive type, and run an `IO` program. |
-| [`Proofs/`](LeanLanguage/Proofs/)                   | Prove a property of a recursive function with induction and simplification.                 |
-| [`Mathlib/`](LeanLanguage/Mathlib/)                 | Prove a polynomial identity over a commutative semiring with `ring`.                        |
-| [`Metaprogramming/`](LeanLanguage/Metaprogramming/) | Define local syntax and expand it with a term macro.                                        |
-
-All paths in the table are under `LeanLanguage/`. Give each example a focused
-`.lean` file with an `UpperCamelCase` name. Add a directory for a new topic.
-Lake discovers all modules below `LeanLanguage/`, so each file is checked by
-`lake build`. Import the modules an example uses directly.
+Choose the directory based on what the example teaches. Add topic directories
+as you add examples.
 
 ## Toolchain and dependencies
 
@@ -49,17 +42,37 @@ Lake discovers all modules below `LeanLanguage/`, so each file is checked by
 | `lake-manifest.json` | Lake-generated lockfile with exact direct and transitive Git revisions.           |
 | `.lake/`             | Project-local dependency checkouts and build outputs.                             |
 
-Learn the standard library with the toolchain's `Init` and `Std` modules.
-Lake manages mathlib and its dependencies for this project. Mathlib reuses
-downloaded archives from its user cache (`$XDG_CACHE_HOME/mathlib` or
-`~/.cache/mathlib`). The quick start fetches the import closure for the initial
-example. Use `lake exe cache get <module>` to fetch another import closure
-or `lake exe cache get` to prepare the full mathlib cache.
-
 To upgrade, choose matching releases of Lean, mathlib, and `lean-fmt`. Edit
 `lean-toolchain` and the direct dependency revisions in `lakefile.toml`, run
 `lake update`, then run the build and style checks. Commit the regenerated
 manifest with the two configuration files.
+
+## Build cache and cleanup
+
+`lake build` uses Lake's shared artifact cache for the pinned toolchain. Lake
+also restores artifacts to the build directory for tools that use those paths.
+
+Mathlib reuses downloaded archives from its user cache (`$XDG_CACHE_HOME/mathlib`
+or `~/.cache/mathlib`). Use `lake exe cache get <module>` to fetch the import
+closure for a module. Use `lake exe cache get` to warm the full mathlib cache
+when working across several areas.
+
+Run the cleanup that matches what you need to rebuild from the repository root.
+
+| Scope                                                                     | Command                           |
+| ------------------------------------------------------------------------- | --------------------------------- |
+| This package's build outputs                                              | `lake clean lean-language`        |
+| All workspace build outputs, including dependencies                       | `lake clean`                      |
+| All local Lake state, including dependency checkouts, and formatter cache | `rm -rf -- .lake .lean-fmt-cache` |
+
+After cleanup, run `lake build`. For a build that imports mathlib, restore its
+prebuilt files first with `lake exe cache get`. Lake recreates missing dependency
+checkouts from `lake-manifest.json`.
+
+These workspace cleanup commands keep the shared Lake artifact cache and mathlib
+archives available for reuse. To diagnose a problem in the shared Lake cache,
+run a clean build with a new cache directory, for example
+`LAKE_CACHE_DIR="$PWD/.lake/fresh-cache" lake build` after `lake clean`.
 
 ## Style and editors
 
