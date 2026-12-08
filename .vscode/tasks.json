@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lean: Format project",
+      "type": "process",
+      "command": "lake",
+      "args": ["exe", "lean-fmt", "format"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Lean: Check formatting",
+      "type": "process",
+      "command": "lake",
+      "args": ["exe", "lean-fmt", "format", "--check"],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "leanprover.lean4",
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "tombi-toml.tombi",
+    "mkhl.shfmt"
+  ]
+}

@@ -1,0 +1,8 @@
+/.lake/
+/.lean-fmt-cache/
+/.cache/
+/lake-manifest.json
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/docs/agent-rules.md
