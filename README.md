@@ -1,6 +1,7 @@
 # lean-language
 
-A Lean 4 learning project with a runnable Hello World example.
+A Lean 4 learning project with runnable examples covering Hello World,
+arithmetic, and functions.
 
 ## Quick start
 
@@ -10,11 +11,19 @@ the repository root. Elan selects Lean and Lake from the pinned toolchain.
 ```sh
 lean --run LeanLanguage/HelloWorld/HelloWorld.lean
 lean LeanLanguage/Arithmetic/BasicOperation.lean
+lean LeanLanguage/Function/BasicDefinitions.lean
+lean LeanLanguage/Function/Lambda.lean
 ```
 
-The first command prints `Hello, Lean!`. The second compares arithmetic and
-exponentiation with `Nat` and `Float` and evaluates a natural-number remainder.
-Each `Nat` and `Float` pair shares a line, with a blank line between operations.
+- `LeanLanguage/HelloWorld/HelloWorld.lean`: prints `Hello, Lean!`.
+- `LeanLanguage/Arithmetic/BasicOperation.lean`: compares arithmetic and
+  exponentiation with `Nat` and `Float`, and evaluates a natural-number
+  remainder.
+- `LeanLanguage/Function/BasicDefinitions.lean`: defines and evaluates typed
+  `String`, `Nat`, and `Bool` values.
+- `LeanLanguage/Function/Lambda.lean`: evaluates anonymous functions and curried
+  application.
+
 Open the repository root in Neovim with
 [lean.nvim](https://github.com/Julian/lean.nvim), or in VS Code with the
 recommended Lean 4 extension.
